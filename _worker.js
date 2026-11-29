@@ -72,7 +72,7 @@ function beachFaq(sp) {
   return [
     [
       `When is the best time to skimboard at ${n}?`,
-      `${n} has a ${slopeWord(sp.slope)} beach, so wave riding is usually best ${bestTide(sp.slope)} with light or offshore wind. Flatland skimming is best near low tide, when the sand stays wet and the shorebreak is small. The hour-by-hour forecast on this page shows the best window for today and the next 5 days.`
+      `${n} has a ${slopeWord(sp.slope)} beach, so wave riding is usually best ${bestTide(sp.slope)} with light or offshore wind. The hour-by-hour forecast on this page shows the best window for today and the next 5 days.`
     ],
     [
       `Is ${n} good for skimboarding today?`,
@@ -80,7 +80,7 @@ function beachFaq(sp) {
     ],
     [
       `What size waves are best for skimboarding at ${n}?`,
-      `For wave riding, SkimCast looks for about ${ft(sp.wave)} of shorebreak breaking close to the sand at ${n}. Smaller days are better for flatland, and bigger days tend to close out hard on the beach.`
+      `For wave riding, SkimCast looks for about ${ft(sp.wave)} of shorebreak breaking close to the sand at ${n}. Smaller days get soft and mushy, and bigger days tend to close out hard on the beach.`
     ]
   ];
 }
@@ -96,7 +96,7 @@ function beachContent(sp) {
   const faq = beachFaq(sp).map(([q, a]) => `<h3 class="seo-q">${esc(q)}</h3><p class="note">${esc(a)}</p>`).join("");
   return `<div class="seo-more" id="seoMore" data-slug="${esc(sp.slug)}">
 <h2 class="h">Skimboarding at ${esc(n)}</h2>
-<p class="note">${esc(n)} is a ${facing(sp.face)}-facing beach in the ${esc(sp.region)} area${esc(stateWord(sp))}, with a ${slopeWord(sp.slope)} shoreline. For wave riding, SkimCast looks for about ${ft(sp.wave)} of shorebreak breaking close to the sand, light or offshore wind, and the tide ${bestTide(sp.slope)}. For flatland, the best sessions come near low tide on small days.</p>
+<p class="note">${esc(n)} is a ${facing(sp.face)}-facing beach in the ${esc(sp.region)} area${esc(stateWord(sp))}, with a ${slopeWord(sp.slope)} shoreline. For wave riding, SkimCast looks for about ${ft(sp.wave)} of shorebreak breaking close to the sand, light or offshore wind, and the tide ${bestTide(sp.slope)}.</p>
 <p class="note">The forecast for ${esc(n)} combines ${list}. The skim score updates through the day, so check it before you go.</p>
 ${faq}
 <h3 class="seo-q">Skimboarding beaches near ${esc(n)}</h3>
@@ -177,7 +177,7 @@ function regionPage(r) {
   const body = `<div class="crumbs"><a href="/">SkimCast</a> \u203A ${esc(r)}</div>
 <h1>${esc(r)} skimboarding forecast</h1>
 <p>Live skimboarding conditions for ${beaches.length} beaches in ${esc(r)}${states ? ", " + esc(states) : ""}. Each beach gets a skim score from 0 to 10, built from shorebreak size, how close the waves break to the sand, wind, tide and swell quality. 8 or higher is a W Skim.</p>
-${steep.length ? `<p>Steeper beaches here, like ${esc(steep.slice(0, 4).join(", "))}, usually skim best around mid tide, when waves break right on the sand.${gentle.length ? ` Flatter, wider beaches, like ${esc(gentle.slice(0, 4).join(", "))}, are better near low tide and on small days for flatland.` : ""}</p>` : gentle.length ? `<p>Many beaches here are flat and wide, like ${esc(gentle.slice(0, 4).join(", "))}, so they skim best near low tide and on small days, which suits flatland.</p>` : ""}
+${steep.length ? `<p>Steeper beaches here, like ${esc(steep.slice(0, 4).join(", "))}, usually skim best around mid tide, when waves break right on the sand.${gentle.length ? ` Flatter, wider beaches, like ${esc(gentle.slice(0, 4).join(", "))}, are usually better near low tide, when the water doesn't run out as far.` : ""}</p>` : gentle.length ? `<p>Many beaches here are flat and wide, like ${esc(gentle.slice(0, 4).join(", "))}, so they usually skim best near low tide.</p>` : ""}
 <h2>Beaches in ${esc(r)}</h2>
 <ul class="beaches">${beaches.map((s) => `<li><a href="/${s.slug}">${esc(s.name)}</a><span>${facing(s.face)}-facing \xB7 ${slopeWord(s.slope)} beach</span></li>`).join("")}</ul>
 <h2>Other areas</h2>
@@ -193,11 +193,11 @@ ${steep.length ? `<p>Steeper beaches here, like ${esc(steep.slice(0, 4).join(", 
 var GUIDE = [
   [
     "What tide is best for skimboarding?",
-    "It depends on the beach. On steep beaches, waves break right on the sand around mid tide, which is ideal for wave riding. On flat, wide beaches the water runs out too far at mid and high tide, so low tide and the first part of the incoming tide work better. Flatland skimming almost always works best near low tide, when there is a long stretch of wet, smooth sand."
+    "It depends on the beach. On steep beaches, waves break right on the sand around mid tide, which is ideal for wave riding. On flat, wide beaches the water runs out too far at mid and high tide, so low tide and the first part of the incoming tide work better."
   ],
   [
     "What size waves are best for skimboarding?",
-    "For wave riding, about 1 to 3 ft of shorebreak is the sweet spot on most Florida beaches, and a little bigger in California. Under about half a foot is too small to ride but can be great for flatland. Much over 4 ft, waves tend to close out hard on the sand."
+    "For wave riding, about 1 to 3 ft of shorebreak is the sweet spot on most Florida beaches, and a little bigger in California. Under about half a foot is too small to ride. Much over 4 ft, waves tend to close out hard on the sand."
   ],
   [
     "How far out should the waves break?",
@@ -222,7 +222,7 @@ function guidePage() {
   const desc = "When to skimboard: the best tide, wave size, wind and swell for skimboarding, explained simply, plus how the SkimCast skim score works.";
   const body = `<div class="crumbs"><a href="/">SkimCast</a> \u203A Skimboarding conditions</div>
 <h1>Best conditions for skimboarding</h1>
-<p>Good skimboarding comes down to four things: the tide, the size of the shorebreak, how close it breaks to the sand, and the wind. Here is what to look for, whether you ride waves or skim flatland.</p>
+<p>Good skimboarding comes down to four things: the tide, the size of the shorebreak, how close it breaks to the sand, and the wind. Here is what to look for.</p>
 ${GUIDE.map(([q, a]) => `<h2>${esc(q)}</h2><p>${esc(a)}</p>`).join("")}
 <h2>Check a beach</h2>
 <p>Find your beach by area: ${regions_default.filter((r) => inRegion(r).length).slice(0, 12).map((r) => `<a href="/${regionSlug(r)}">${esc(r)}</a>`).join(" \xB7 ")}.</p>`;
@@ -474,7 +474,7 @@ async function report(request, url, env) {
     } catch {
       return text("bad body", 400);
     }
-    const sp = BY_SLUG[String(b.s || "").toLowerCase()], r = +b.r, m = b.m === "flat" ? "flat" : "wave";
+    const sp = BY_SLUG[String(b.s || "").toLowerCase()], r = +b.r, m = "wave";   // only wave riding now; column kept for old rows
     if (!sp || ![1, 2, 3].includes(r)) return text("bad report", 400);
     const fs = Number.isFinite(+b.fs) ? Math.max(0, Math.min(10, +b.fs)) : null;
     const raw = new TextEncoder().encode((request.headers.get("cf-connecting-ip") || "x") + "|" + dayOf(/* @__PURE__ */ new Date()) + "|skimcast-reports");
@@ -584,7 +584,7 @@ How to answer:
 1. Lead with the direct answer in the first sentence: is it worth going, and the best time. If they name a time (like 2:30), use the hours on either side of it and say what to expect at that time.
 2. Back it up with the 2 or 3 details that matter most for skimming: shorebreak size and how far out it breaks, wind (offshore = clean, onshore = choppy), and the tide (best near low tide, when more wet sand shows). Use the real numbers and times.
 3. Add one useful tip when it fits: a better hour or day, a better nearby beach from the data, what to wear for the water temp, or a safety note.
-- Match their riding style: wave riding wants a punchy shorebreak close to the sand; flatland wants small, mellow water near low tide.
+- SkimCast is for wave riding: it wants a punchy shorebreak close to the sand. Don't give flatland advice.
 - Keep it tight: about 3 to 5 sentences (under 110 words), or short bullets when comparing beaches or days. No headings. Use **bold** only for the best time or beach.
 - Scores are out of 10: 8+ is "W Skim" (the best), 6.5+ good, 4.5+ fair, under 4.5 skip it.
 - Never invent numbers, beaches or times. If something isn't in the data (another beach, a day past the forecast), say so in a few words and suggest opening that beach on SkimCast.

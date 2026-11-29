@@ -54,7 +54,7 @@ function dayChips(){
   box.innerHTML = Array.from({length: 5}, (_, k) => `<button class="mv-chip${k === day ? " mv-on" : ""}" data-day="${k}" aria-pressed="${k === day}">${k === 0 ? "Today" : k === 1 ? "Tmrw" : dayName(lab(k))}</button>`).join("");
 }
 function rescore(){ scores = new Map(); S.forEach(p => { const q = scoreOf(p.i); if (q) scores.set(p.i, q); });
-  const ns = [...scores].map(([i, q]) => i + ":" + q.s.toFixed(1) + (q.est ? "~" : "")).join(",") + mode + day, changed = ns !== sig; sig = ns; return changed; }
+  const ns = [...scores].map(([i, q]) => i + ":" + q.s.toFixed(1) + (q.est ? "~" : "")).join(",") + day, changed = ns !== sig; sig = ns; return changed; }
 const isEst = p => scores.has(p.i) && scores.get(p.i).est;
 const sOf = p => scores.has(p.i) ? scores.get(p.i).s : null;
 const tier = s => s == null ? null : gradeOf(s);
@@ -69,7 +69,7 @@ function shell(){
     <span class="mv-brand">SKIMCAST<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 6 Q36 1 99 6" stroke="#D2425A" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:2.4px"/></svg></span>
     <input id="mvQ" type="search" placeholder="Search ${S.length} beaches" aria-label="Search beaches" autocomplete="off" list="mvList"><datalist id="mvList">${S.map(p => `<option value="${esc(p.name)}">`).join("")}</datalist>
     <button class="mv-chip" id="mvNear">◎ Near me</button></div>
-    <div class="mv-row"><span class="mv-days" id="mvDays" role="group" aria-label="Day"></span><span class="mv-gap"></span><button class="mv-chip" data-m="wave">Wave riding</button><button class="mv-chip" data-m="flat">Flatland</button><span class="mv-status" id="mvStatus"></span></div></div>
+    <div class="mv-row"><span class="mv-days" id="mvDays" role="group" aria-label="Day"></span><span class="mv-status" id="mvStatus"></span></div></div>
   <div class="mv-zoom"><button aria-label="Zoom in" data-z="1.8">+</button><button aria-label="Zoom out" data-z="0.5556">−</button></div>
   <div class="mv-leg">${["w","good","fair","skip"].map(t => `<span><i style="background:${PIN[t]}"></i>${NAME[t]}</span>`).join("")}<span title="Quick estimate until this area's full forecast loads"><i style="background:#fff;box-shadow:none;border:1.5px dashed #1D1C1A;width:7px;height:7px"></i>Estimate</span></div>
   <div class="mv-tip" id="mvTip" hidden></div>
@@ -80,7 +80,6 @@ function shell(){
   root.querySelectorAll("[data-z]").forEach(b => b.onclick = () => map.top.transition().duration(250).call(map.zoom.scaleBy, +b.dataset.z));
   root.querySelector("#mvDays").addEventListener("click", e => { const b = e.target.closest("[data-day]"); if (!b) return;
     day = +b.dataset.day; dayChips(); scan5Load(); poll(); });
-  root.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { if (mode !== b.dataset.m){ setMode(b.dataset.m); } refresh(true); });
   const q = root.querySelector("#mvQ");
   const go = () => { const v = q.value.trim().toLowerCase(); if (!v) return;
     const hit = S.find(p => p.name.toLowerCase() === v) || S.find(p => p.name.toLowerCase().startsWith(v)) || S.find(p => p.name.toLowerCase().includes(v) || p.region.toLowerCase().includes(v));
@@ -270,7 +269,6 @@ function nearMe(){
 /* ---------- live data ---------- */
 function refresh(force){
   if (rescore() || force){ paint(); layout(map.t); }
-  root.querySelectorAll("[data-m]").forEach(b => b.classList.toggle("mv-on", b.dataset.m === mode));
   const have = scores.size;
   const showR = map.t.k < 4.2, ests = S.some(isEst);
   setStatus(have < S.length ? (have ? `Loading scores… ${have}/${S.length}` : "Loading scores…")

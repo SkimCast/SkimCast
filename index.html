@@ -55,9 +55,6 @@ button{font:inherit;color:inherit}
 #upd{font-size:var(--fs-sm);color:var(--onmute)}
 #refresh{padding:7px 14px;border-radius:999px;border:1px solid var(--dline);background:transparent;cursor:pointer;font-weight:600;font-size:.9rem}
 #refresh:hover{background:#2a2825}
-.controls{display:flex;border:1px solid var(--dline);border-radius:999px;padding:3px}
-.controls button{padding:5px 14px;border:0;border-radius:999px;background:transparent;cursor:pointer;font-weight:600;font-size:.9rem;color:var(--onmute)}
-.controls button.on{background:var(--coral);color:#fff}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s4);align-items:end;padding:var(--s5) 0 var(--s4)}
 #spotname{margin:0;font-size:clamp(2.4rem,6vw,4.6rem);line-height:.95}
 .dateline{margin:12px 0 0;color:var(--onmute);font-weight:600}
@@ -377,8 +374,7 @@ html.mv-lock,html.mv-lock body{overflow:hidden}
     <button id="menu" aria-label="Choose a beach"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="#F2EFE8" stroke-width="2" stroke-linecap="round"><path d="M3 6h16M3 11h16M3 16h16"/></svg></button>
     <span id="brand" aria-label="SkimCast"><span id="brandTxt">SKIMCAST</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 6 Q36 1 99 6" stroke="#D2425A" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:2.6px"/></svg></span>
     <button class="mapbtn" id="mapBtnM" aria-label="Open the beach map"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D2425A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Map</button>
-    <div class="tools"><span id="upd"></span><button class="mapbtn" id="mapBtn" aria-label="Open the beach map"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D2425A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Map</button><button id="refresh" aria-label="Refresh data">Refresh</button>
-      <div class="controls" role="group" aria-label="Riding style"><button id="wave" class="on">Wave riding</button><button id="flat">Flatland</button></div></div>
+    <div class="tools"><span id="upd"></span><button class="mapbtn" id="mapBtn" aria-label="Open the beach map"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D2425A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Map</button><button id="refresh" aria-label="Refresh data">Refresh</button></div>
   </div>
 </div>
 <div class="tape" id="wtape" hidden role="link" tabindex="0" aria-label="W Skim conditions: see every W Skim in the next 5 days" onclick="tapeGo()" onkeydown="if(event.key==='Enter')tapeGo()">
@@ -428,15 +424,15 @@ const SITE_NAME = "SkimCast";      // <-- change your site name here
 const PROXY_URL = "";               // optional: your own CORS proxy, ending in "?url=" (used before the public ones)
 // Each beach: name, region, lat, lon, NOAA tide station, NDBC wave buoy, face = compass direction the beach looks toward (E=90, S=180, W=270),
 // slope = beach steepness (0.045 gentle and wide, 0.06 medium, 0.08 steep), nws = National Weather Service surf forecast zone,
-// cfg = this beach's ideal skim conditions (best tide, flatland max size, wave-riding size range, too-far-out distance, wind limit)
+// cfg = this beach's ideal skim conditions (best tide, ideal shorebreak size range, too-far-out distance, wind limit)
 const REGIONS = ["Treasure Coast","Palm Beach","Broward","Miami","Keys","Space Coast","Volusia","First Coast","Tampa Bay","Sarasota","Southwest Florida","Panhandle","San Diego","Orange County","Los Angeles","Central Coast","NorCal","Georgia & Carolinas","Mid-Atlantic & Northeast","Texas"];
-const STEEP_FL = {tide:"auto",   flat:1, wave:[1,3],     far:35, wind:10};
-const MIAMI    = {tide:"auto",   flat:1, wave:[1,2.5],   far:40, wind:10};
-const FLAT_FL  = {tide:"auto",   flat:1, wave:[1,3],     far:45, wind:10};
-const EAST     = {tide:"auto",   flat:1, wave:[1,3],     far:40, wind:8};
-const WEST     = {tide:"auto",   flat:1, wave:[1.5,3.5], far:40, wind:8};
-const GULF     = {tide:"auto",   flat:1, wave:[0.8,2.5], far:45, wind:10};   // Gulf side: small tides, gentle wide beaches
-const KEYS     = {tide:"auto",   flat:1, wave:[0.8,2],   far:40, wind:10};   // Keys: reef-sheltered, mostly flat water
+const STEEP_FL = {tide:"auto",   wave:[1,3],     far:35, wind:10};
+const MIAMI    = {tide:"auto",   wave:[1,2.5],   far:40, wind:10};
+const FLAT_FL  = {tide:"auto",   wave:[1,3],     far:45, wind:10};
+const EAST     = {tide:"auto",   wave:[1,3],     far:40, wind:8};
+const WEST     = {tide:"auto",   wave:[1.5,3.5], far:40, wind:8};
+const GULF     = {tide:"auto",   wave:[0.8,2.5], far:45, wind:10};   // Gulf side: small tides, gentle wide beaches
+const KEYS     = {tide:"auto",   wave:[0.8,2],   far:40, wind:10};   // Keys: reef-sheltered, mostly flat water
 const BAHAMAS_SHADOW = ["Palm Beach","Broward","Miami"];
 const MLB = (key) => ({office:"MLB", file:"fzus52.kmlb.srf.mlb.txt", key});
 const MFL = (key) => ({office:"MFL", file:"fzus52.kmfl.srf.mfl.txt", key});
@@ -762,7 +758,7 @@ const SPOTS = [
   // Texas
   {name:"Galveston, TX",           region:"Texas", lat:29.30, lon:-94.79, tide:"8771450", buoy:"42035", face:150, slope:0.03, usgs:1, cfg:EAST}
 ];
-let mode="wave", cur=null, selDay=0, spotIdx=0, useNws=true, dataSpot=-1, loadId=0, snap=null, buoyNow=null, logs=[];
+let cur=null, selDay=0, spotIdx=0, useNws=true, dataSpot=-1, loadId=0, snap=null, buoyNow=null, logs=[];
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2,"0");
 const store = {get(k){try{return localStorage.getItem(k);}catch(e){return null;}}, set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
@@ -793,7 +789,7 @@ function exposure(dir){
   return 0.25 + 0.75 * Math.max(0, Math.cos(d));
 }
 // ---------- per-beach settings (starting values in SPOTS, your changes saved in this browser) ----------
-const DEF_CFG = {tide:"auto", flat:1, wave:[1,3], far:40, wind:8};
+const DEF_CFG = {tide:"auto", wave:[1,3], far:40, wind:8};
 let userCfg = {}; try{ userCfg = JSON.parse(store.get("sc15cfg")||"{}"); }catch(e){ userCfg = {}; }
 function cfgOf(i){ const sp = SPOTS[i]; return {...DEF_CFG, ...(sp.cfg||{}), slope: sp.slope || 0.07, ...(userCfg[sp.name]||{})}; }
 function breakDist(ft){ const sl = cfgOf(spotIdx).slope || 0.07; return Math.max(5, Math.round(ft/0.78/sl/5)*5); }
@@ -820,11 +816,10 @@ function shoreFactor(x){   // k: offshore height -> shorebreak height, f: how op
 const PART = {tide:"Tide", waves:"Waves", close:"Break distance", wind:"Wind", period:"Period", swell:"Swell quality", steep:"Wave shape"};
 const TIDE_TARGET = {low:0, lowmid:.25, mid:.5};
 const TIDE_NAME = {auto:"Based on beach steepness", low:"Low", lowmid:"Low to mid (incoming)", mid:"Mid", any:"Any tide"};
-const maxParts = () => mode==="flat" ? {tide:4,waves:3,wind:2.5,period:.5} : {waves:2.5,close:2,steep:1.5,wind:2,tide:1.25,swell:.75};
+const maxParts = () => ({waves:2.5,close:2,steep:1.5,wind:2,tide:1.25,swell:.75});
 const clamp01 = x => Math.max(0, Math.min(1, x));
-function tideTarget(C){   // "auto": steep beaches skim best around mid tide, flat beaches nearer low tide. Flatland always wants low.
+function tideTarget(C){   // "auto": steep beaches skim best around mid tide, flat beaches nearer low tide.
   if (C.tide !== "auto") return TIDE_TARGET[C.tide] ?? 0;
-  if (mode==="flat") return 0;
   return C.slope >= .075 ? .45 : C.slope >= .055 ? .3 : .15;
 }
 function steepness(h, C){   // surf-similarity number at the beach face (the face is about twice the average nearshore slope)
@@ -840,15 +835,8 @@ function windScore(h, C, mx){   // glassy or light offshore = full points; onsho
 function score(h, tideRel, range){
   if (h.noWave) return {total:0, parts:{tide:0, waves:0, close:0, wind:0, period:0, swell:0, steep:0}, cap:"there is no wave data for this beach"};
   const C = cfgOf(spotIdx), ft = h.wave*3.281, dist = breakDist(ft), P = {}; let cap = 10, why = "";
-  const tideFit = C.tide==="any" ? .85 : Math.max(0, 1 - Math.abs(tideRel - tideTarget(C)) / (mode==="flat" ? .75 : .55));
-  if (mode==="flat"){
-    const m = C.flat, swing = Math.max(.4, Math.min(1, range/4));   // bigger tide swings uncover more sand
-    P.tide = tideFit*4*swing;
-    P.waves = ft<=m*.7 ? 3 : ft<=m*1.5 ? 3 - 1.5*(ft-m*.7)/(m*.8) : ft<=m*3 ? 1.5*(1-(ft-m*1.5)/(m*1.5)) : 0;
-    P.wind = windScore(h, C, 2.5);
-    P.period = h.period<10 ? .5 : .25;
-    if (ft>m*3){ cap = 4; why = "waves are too big for flatland"; }
-  } else {
+  const tideFit = C.tide==="any" ? .85 : Math.max(0, 1 - Math.abs(tideRel - tideTarget(C)) / .55);
+  {
     const [lo, hi] = C.wave, F = C.far;
     const span = hi-lo, a = lo + span*.25, b = hi - span*.2;   // full points in the sweet spot, a little less at the edges of the range
     P.waves = ft>=a && ft<=b ? 3 : ft>=lo && ft<a ? 2.4 + .6*(ft-lo)/(a-lo) : ft>b && ft<=hi ? 3 - .6*(ft-b)/(hi-b)
@@ -1023,12 +1011,10 @@ function report(d){
   const kind = b.s>=8 ? "a W Skim day" : b.s>=6.5 ? "a good day" : b.s>=4.5 ? "a fair day" : "a rough day for skimming";
   const p1 = d.over ? `Daylight is over at ${nm} for today (sunset was ${fmtM(d.sun.ss)}). Looking back, the best part of the day was ${fmtH(b.t)}.`
     : `${subj} ${kind} at ${nm}.${b.cap ? ` It is held back because ${b.cap}.` : ""} Your best window is ${winText(wa,wb)}.`;
-  const modeNote = mode==="flat"
-    ? (bf<1.5 ? "That's small and mellow, which is what flatland riders want: thin sheets of water to run on." : bf<3 ? "That's a bit bigger than ideal for flatland, so wait for gaps between sets." : "That's too big for flatland, with heavy waves hitting the sand.")
-    : (bf<.8 ? "That's pretty small for wave riding, so expect soft, mushy waves." : bf<=3.5 ? "That's a good size for wave riding." : "That's big and heavy, so watch for closeouts.");
+  const modeNote = (bf<.8 ? "That's pretty small for wave riding, so expect soft, mushy waves." : bf<=3.5 ? "That's a good size for wave riding." : "That's big and heavy, so watch for closeouts.");
   const shield = b.f < .5 ? " This beach is partly blocked from the swell, so it's smaller than the open ocean." : "";
   const sea = b.clean==null ? "" : b.clean >= .7 ? ` It's mostly clean swell${b.swT ? ` (${Math.round(b.swT)} seconds apart)` : ""}, so the shorebreak should have shape.` : b.clean < .35 ? " It's mostly short wind chop, so expect messy, crumbly waves." : "";
-  const shp = mode==="wave" && !b.noWave ? ` On this beach the waves should be ${shapeWord(steepness(b, cfgOf(spotIdx)))}.` : "";
+  const shp = !b.noWave ? ` On this beach the waves should be ${shapeWord(steepness(b, cfgOf(spotIdx)))}.` : "";
   const ww = b.wind<5?"barely moving":b.wind<10?"a light breeze":b.wind<15?"a moderate breeze":b.wind<20?"pretty breezy":"strong";
   const wt = windType(b.wdir), tail = wt.startsWith("onshore") ? "blowing in off the ocean, so the water looks choppy" : wt.startsWith("offshore") ? "blowing off the land, which keeps the waves clean" : "blowing along the beach";
   const half = Math.floor(d.hrs.length/2), avg = a => a.reduce((x,y)=>x+y.wind,0)/a.length, w1 = avg(d.hrs.slice(0,half)), w2 = avg(d.hrs.slice(half));
@@ -1158,7 +1144,7 @@ function render(){
   const sm = $("seoMore"); if (sm && sm.dataset.slug !== slug(sp.name)) sm.remove();   // the server-written beach guide only matches the beach the page opened on
   if ($("seoText")) $("seoText").textContent = seoLine(sp);
   const dl = d.isToday ? "Today" : new Date(d.date+"T12:00").toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"});
-  $("best").innerHTML = `<p class="dateline">${dl}, ${mode==="flat"?"flatland":"wave riding"}</p><p class="lede">${rp[0]}</p>
+  $("best").innerHTML = `<p class="dateline">${dl}</p><p class="lede">${rp[0]}</p>
     <div class="tags">${ripBadge(d)}</div>${presentedHTML(sp)}`;
   $("heroScore").innerHTML = `<div class="num anton">${b.s.toFixed(1)}<span class="of">/ 10</span></div>
     <div class="meter"><i style="width:${Math.max(4,b.s*10)}%;background:${color(b.s)}"></i></div>
@@ -1206,7 +1192,7 @@ function render(){
     "Tide times come from NOAA predictions for the nearest tide station, which can be a few miles from the beach.",
     "Data: " + (cur.src||"") + "."].filter(Boolean).map(t=>`<li>${t}</li>`).join("");
   const hourNow = d.isToday ? (d.hrs.find(x=>+x.t.slice(11,13)===d.nowHour) || b) : b;
-  snap = {spot:sp.name, mode, score:hourNow.s, shore:hourNow.wave*3.281, dist:breakDist(hourNow.wave*3.281), tide:hourNow.tide, wind:hourNow.wind, wdir:compass(hourNow.wdir), nws:d.nws?d.nws.text:"", rip:d.nws?d.nws.rip:"", date:d.date, min:d.isToday?d.nowMin:null};
+  snap = {spot:sp.name, score:hourNow.s, shore:hourNow.wave*3.281, dist:breakDist(hourNow.wave*3.281), tide:hourNow.tide, wind:hourNow.wind, wdir:compass(hourNow.wdir), nws:d.nws?d.nws.text:"", rip:d.nws?d.nws.rip:"", date:d.date, min:d.isToday?d.nowMin:null};
   renderLog(); refreshLists(); updLabel(); drawAskSugs();
 }
 
@@ -1245,7 +1231,7 @@ function refreshLists(){
     ? `<button class="rk${x.i===spotIdx?" sel":""}" onclick="pick(${x.i})"><span class="rk-n">${n+1}</span><span class="rk-name">${x.sp.name}</span><span>${chip(x.q.s)}</span><span class="rk-l">${label(x.q.s)}</span><span class="rk-d">Best ${fmtH(x.q.t)}${x.q.tomorrow?" tomorrow":""}, ${x.q.ft.toFixed(1)} ft</span><span class="rk-r">${x.q.rip?"Rip risk "+x.q.rip.toLowerCase():""}</span></button>`
     : `<button class="rk" onclick="pick(${x.i})"><span class="rk-n"></span><span class="rk-name">${x.sp.name}</span><span class="sk" style="width:44px;height:22px;margin:0"></span></button>`).join("");
   const loaded = all.filter(x=>x.q).length, left = all.length - loaded;
-  $("tilenote").textContent = left ? `Loading ${left} more` : `Ranked by best remaining time, ${mode==="flat"?"flatland":"wave riding"}`;
+  $("tilenote").textContent = left ? `Loading ${left} more` : "Ranked by best remaining time";
   // W Skim finder
   const runs = []; let top = null;
   all.forEach(x => { if (!x.w) return; x.w.out.forEach(r => runs.push({...r, i:x.i, sp:x.sp}));
@@ -1269,7 +1255,7 @@ function refreshLists(){
     : left ? `<p class="fd-none">Checking ${left} more beaches for W Skim…</p>`
     : (top ? `<p class="fd-none">No W Skim in the next 5 days. Best coming up: <button onclick="pick(${top.i},${top.di})">${dayLabel(top.di, top.t.slice(0,10))} ${fmtH(top.t)} at ${top.sp.name.split(",")[0]}</button> ${chip(top.s)}</p>`
            : `<p class="fd-none">Checking every beach in ${region}…</p>`);
-  $("findnote").textContent = runs.length > shown.length ? `Showing the first ${shown.length} of ${runs.length}` : (left ? `Checking ${left} more beaches` : `${mode==="flat"?"Flatland":"Wave riding"}, all ${all.length} beaches here. Other regions are in the beach menu.`);
+  $("findnote").textContent = runs.length > shown.length ? `Showing the first ${shown.length} of ${runs.length}` : (left ? `Checking ${left} more beaches` : `All ${all.length} beaches here. Other regions are in the beach menu.`);
   drawList();
 }
 // ---------- favorite beaches (starred ones show first in the beach menu, saved on this device) ----------
@@ -1360,7 +1346,7 @@ async function hwSend(r){
   document.querySelectorAll("#howwas button[data-r]").forEach(b => { const on = +b.dataset.r===r; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
   const c = $("hwc"); if (c) c.textContent = "Saving...";
   try{
-    const res = await fetch("/api/report", {method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify({s:sl, r, m:mode, fs})});
+    const res = await fetch("/api/report", {method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify({s:sl, r, fs})});
     if (!res.ok) throw new Error("save failed");
     delete hwSeen[sl]; const list = await hwLoad(sl);
     if (c) c.textContent = "Thanks, your report is in. " + hwCounts(list);
@@ -1675,10 +1661,10 @@ function saveLog(){
   const v = id => $(id).value.trim(), ts = snap.date + " " + (snap.min!=null ? fmtM(snap.min) : "");
   const me = {rate:v("lg_rate"), shore:v("lg_shore"), dist:v("lg_dist"), tide:v("lg_tide"), notes:v("lg_notes")};
   if (!me.rate && !me.shore && !me.dist){ $("logmsg").textContent = "Enter at least a rating or what you saw first."; return; }
-  logs.push({ts, spot:snap.spot, mode:snap.mode, site:{score:snap.score, shore:snap.shore, dist:snap.dist, tide:snap.tide, wind:snap.wind, wdir:snap.wdir, nws:snap.nws, rip:snap.rip}, me});
+  logs.push({ts, spot:snap.spot, site:{score:snap.score, shore:snap.shore, dist:snap.dist, tide:snap.tide, wind:snap.wind, wdir:snap.wdir, nws:snap.nws, rip:snap.rip}, me});
   store.set("sc10logs", JSON.stringify(logs)); ["lg_rate","lg_shore","lg_dist","lg_tide","lg_notes"].forEach(k=>$(k).value=""); renderLog(); $("logmsg").textContent = "Saved.";
 }
-const logLine = l => `${l.spot} | ${l.ts} | ${l.mode} | SITE: score ${l.site.score.toFixed(1)}, shorebreak ${l.site.shore.toFixed(1)} ft, ${l.site.dist} ft out, tide ${l.site.tide.toFixed(1)} ft, wind ${Math.round(l.site.wind)} mph ${l.site.wdir}, NWS ${l.site.nws||"n/a"} | ME: rating ${l.me.rate||"-"}, shorebreak ${l.me.shore||"-"} ft, ${l.me.dist||"-"} ft out, tide ${l.me.tide||"-"}, notes: ${l.me.notes||"-"}`;
+const logLine = l => `${l.spot} | ${l.ts} | SITE: score ${l.site.score.toFixed(1)}, shorebreak ${l.site.shore.toFixed(1)} ft, ${l.site.dist} ft out, tide ${l.site.tide.toFixed(1)} ft, wind ${Math.round(l.site.wind)} mph ${l.site.wdir}, NWS ${l.site.nws||"n/a"} | ME: rating ${l.me.rate||"-"}, shorebreak ${l.me.shore||"-"} ft, ${l.me.dist||"-"} ft out, tide ${l.me.tide||"-"}, notes: ${l.me.notes||"-"}`;
 function copyLogs(){
   const t = logs.map(logLine).join("\n"); if (!t){ $("logmsg").textContent = "Nothing to copy yet."; return; }
   const done = () => { $("logmsg").textContent = "Copied. Paste it into your chat with Claude."; };
@@ -1687,8 +1673,8 @@ function copyLogs(){
 }
 function downloadLogs(){
   if (!logs.length){ $("logmsg").textContent = "Nothing to download yet."; return; }
-  const q = s => '"' + String(s==null?"":s).replace(/"/g,'""') + '"', head = ["beach","when","mode","site_score","site_shore_ft","site_dist_ft","site_tide_ft","site_wind_mph","site_nws","my_rating","my_shore_ft","my_dist_ft","my_tide","notes"];
-  const csv = [head.join(",")].concat(logs.map(l=>[l.spot,l.ts,l.mode,l.site.score.toFixed(1),l.site.shore.toFixed(1),l.site.dist,l.site.tide.toFixed(1),Math.round(l.site.wind),l.site.nws,l.me.rate,l.me.shore,l.me.dist,l.me.tide,l.me.notes].map(q).join(","))).join("\n");
+  const q = s => '"' + String(s==null?"":s).replace(/"/g,'""') + '"', head = ["beach","when","site_score","site_shore_ft","site_dist_ft","site_tide_ft","site_wind_mph","site_nws","my_rating","my_shore_ft","my_dist_ft","my_tide","notes"];
+  const csv = [head.join(",")].concat(logs.map(l=>[l.spot,l.ts,l.site.score.toFixed(1),l.site.shore.toFixed(1),l.site.dist,l.site.tide.toFixed(1),Math.round(l.site.wind),l.site.nws,l.me.rate,l.me.shore,l.me.dist,l.me.tide,l.me.notes].map(q).join(","))).join("\n");
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"})); a.download = "skimcast-sessions.csv"; a.click();
 }
 function clearLogs(){ if (confirm("Delete all saved sessions?")){ logs = []; store.set("sc10logs","[]"); renderLog(); } }
@@ -1702,27 +1688,26 @@ function openCfg(){
   $("cfgp").innerHTML = `<button class="x" onclick="closeCfg()" aria-label="Close">×</button>
     <h2>Beach settings</h2><p class="note" style="margin:0">${sp.name}. Changes apply right away and are saved on this device.</p>
     <label>Best tide for skimming<select id="cf_tide">${Object.keys(TIDE_NAME).map(k=>`<option value="${k}"${C.tide===k?" selected":""}>${TIDE_NAME[k]}</option>`).join("")}</select></label>
-    <label>Flatland is best when waves are under (ft)<input id="cf_flat" type="number" min="0.5" max="4" step="0.5" value="${C.flat}"></label>
-    <div class="pair"><label>Wave riding: ideal from (ft)<input id="cf_wlo" type="number" min="0.5" max="6" step="0.5" value="${C.wave[0]}"></label>
+    <div class="pair"><label>Ideal shorebreak from (ft)<input id="cf_wlo" type="number" min="0.5" max="6" step="0.5" value="${C.wave[0]}"></label>
       <label>to (ft)<input id="cf_whi" type="number" min="1" max="8" step="0.5" value="${C.wave[1]}"></label></div>
-    <label>Full points when waves break within (ft)<small>Wave riding only</small><input id="cf_far" type="number" min="10" max="80" step="5" value="${C.far}"></label>
+    <label>Full points when waves break within (ft)<input id="cf_far" type="number" min="10" max="80" step="5" value="${C.far}"></label>
     <label>Wind is fine up to (mph)<input id="cf_wind" type="number" min="3" max="25" step="1" value="${C.wind}"></label>
     <label>Beach steepness<small>Steeper beaches break closer to the sand</small><select id="cf_slope">${SLOPES.map(([v,t])=>`<option value="${v}"${v===near?" selected":""}>${t}</option>`).join("")}</select></label>
     <button class="btn" onclick="copyCfg()">Copy settings to send to Claude</button><button class="btn alt" onclick="resetCfg()">Reset to starting values</button>
-    <p class="note" id="cfmsg">Starting values: ${TIDE_NAME[base.tide].toLowerCase()} tide, flatland under ${base.flat} ft, wave riding ${base.wave[0]} to ${base.wave[1]} ft, close within ${base.far} ft, wind up to ${base.wind} mph.</p>`;
-  ["cf_tide","cf_flat","cf_wlo","cf_whi","cf_far","cf_wind","cf_slope"].forEach(k => { $(k).onchange = saveCfg; $(k).oninput = saveCfg; });
+    <p class="note" id="cfmsg">Starting values: ${TIDE_NAME[base.tide].toLowerCase()} tide, waves ${base.wave[0]} to ${base.wave[1]} ft, close within ${base.far} ft, wind up to ${base.wind} mph.</p>`;
+  ["cf_tide","cf_wlo","cf_whi","cf_far","cf_wind","cf_slope"].forEach(k => { $(k).onchange = saveCfg; $(k).oninput = saveCfg; });
   document.body.classList.add("cfg");
 }
 function closeCfg(){ document.body.classList.remove("cfg"); }
 function saveCfg(){
   const sp = SPOTS[spotIdx], num = (k, lo, hi, d) => { const v = parseFloat($(k).value); return isNaN(v) ? d : Math.min(hi, Math.max(lo, v)); };
   const base = cfgOf(spotIdx); let wlo = num("cf_wlo",.5,6,base.wave[0]), whi = num("cf_whi",1,8,base.wave[1]); if (whi < wlo) [wlo, whi] = [whi, wlo];
-  userCfg[sp.name] = {tide:$("cf_tide").value, flat:num("cf_flat",.5,4,base.flat), wave:[wlo,whi], far:num("cf_far",10,80,base.far), wind:num("cf_wind",3,25,base.wind), slope:+$("cf_slope").value};
+  userCfg[sp.name] = {tide:$("cf_tide").value, wave:[wlo,whi], far:num("cf_far",10,80,base.far), wind:num("cf_wind",3,25,base.wind), slope:+$("cf_slope").value};
   store.set("sc15cfg", JSON.stringify(userCfg)); render();
 }
 function resetCfg(){ delete userCfg[SPOTS[spotIdx].name]; store.set("sc15cfg", JSON.stringify(userCfg)); render(); openCfg(); $("cfmsg").textContent = "Back to the starting values."; }
 const cfgLine = i => { const sp = SPOTS[i], C = cfgOf(i), sl = SLOPES.reduce((a,b)=>Math.abs(b[0]-C.slope)<Math.abs(a[0]-C.slope)?b:a)[1];
-  return `${sp.name}: best tide ${TIDE_NAME[C.tide].toLowerCase()}, flatland under ${C.flat} ft, wave riding ${C.wave[0]} to ${C.wave[1]} ft, close within ${C.far} ft, wind up to ${C.wind} mph, steepness ${sl.toLowerCase()}`; };
+  return `${sp.name}: best tide ${TIDE_NAME[C.tide].toLowerCase()}, waves ${C.wave[0]} to ${C.wave[1]} ft, close within ${C.far} ft, wind up to ${C.wind} mph, steepness ${sl.toLowerCase()}`; };
 function copyCfg(){
   const idx = SPOTS.map((sp,i)=>userCfg[sp.name]?i:-1).filter(i=>i>=0); if (!idx.includes(spotIdx)) idx.unshift(spotIdx);
   const t = "SkimCast beach settings:\n" + idx.map(cfgLine).join("\n");
@@ -1732,8 +1717,6 @@ function copyCfg(){
 document.addEventListener("keydown", e => { if (e.key==="Escape"){ closeCfg(); setOpen(false); } });
 
 // ---------- start ----------
-function setMode(m){ mode = m; $("flat").classList.toggle("on", m==="flat"); $("wave").classList.toggle("on", m==="wave"); store.set("sc15mode", m); if (cur) render(); else refreshLists(); confirmW(); }
-$("flat").onclick = () => setMode("flat"); $("wave").onclick = () => setMode("wave");
 $("refresh").onclick = () => { Object.keys(buoyCache).forEach(k=>delete buoyCache[k]); load(true); };
 // ---------- Ask SkimCast (AI answers; the question and this page's forecast go to /api/ask) ----------
 let askHist = [], askBusy = false;
@@ -1742,7 +1725,7 @@ function askContext(){
   const sp = SPOTS[spotIdx], D = build(cur), L = [];
   const now = new Date().toLocaleString("en-US", {weekday:"long", month:"short", day:"numeric", hour:"numeric", minute:"2-digit"});
   L.push(`Now: ${now} (visitor's clock).`);
-  L.push(`Beach the visitor is looking at: ${sp.name} (${sp.region}). Riding style picked: ${mode==="flat"?"flatland":"wave riding"}.${userCfg[sp.name]?" The visitor has custom beach settings.":""}`);
+  L.push(`Beach the visitor is looking at: ${sp.name} (${sp.region}). ${userCfg[sp.name]?" The visitor has custom beach settings.":""}`);
   const spn = sponsorFor(sp); L.push(spn ? `Sponsor shown for this beach: ${spn.name}${spn.about?" ("+spn.about+")":""}.` : "No sponsor for this beach yet (shops can sponsor at skimcastapp.com/sponsor).");
   D.forEach((d, di) => {
     const lab = di===0 ? "Today" : di===1 ? "Tomorrow" : dayName(d.date);
@@ -1772,7 +1755,7 @@ function askContext(){
     rows.slice(0, 25).forEach(r => L.push(`- ${r.s.name}: ${r.days}; shorebreak ~${r.q.ft.toFixed(1)} ft at the next best time${r.q.rip?`, rip risk ${r.q.rip.toLowerCase()}`:""}`));
   }
   L.push(runs.length ? `\n## W Skim windows (score 8+) in ${region}, next 5 days\n` + runs.slice(0, 20).join("\n") : `\nNo W Skim (8+) windows found in ${region} in the next 5 days among loaded beaches.`);
-  L.push(`\nHow SkimCast works: score out of 10 from shorebreak size, how close the waves break, wind, tide and swell. 8+ = W Skim, 6.5+ good, 4.5+ fair, below = skip it. Wave riding wants a punchy shorebreak close to the sand; flatland wants small, mellow water near low tide. Data from NOAA tides and buoys, the National Weather Service and marine forecast models.`);
+  L.push(`\nHow SkimCast works: score out of 10 from shorebreak size, how close the waves break, wind, tide and swell. 8+ = W Skim, 6.5+ good, 4.5+ fair, below = skip it. SkimCast is for wave riding: it looks for a punchy shorebreak close to the sand. Data from NOAA tides and buoys, the National Weather Service and marine forecast models.`);
   return L.join("\n").slice(0, 16000);
 }
 function askFmt(t){
@@ -1811,7 +1794,7 @@ $("asksec").hidden = true;   // shown only once the site owner has switched Ask 
 fetch("/api/ask").then(r => r.json()).then(j => { if (j && j.on) $("asksec").hidden = false; }).catch(() => {});
 (function init(){
   restore(); loadLogs();
-  const m = store.get("sc15mode"); if (m==="flat"){ mode = "flat"; $("wave").classList.remove("on"); $("flat").classList.add("on"); }
+  try{ localStorage.removeItem("sc15mode"); }catch(e){}   // old riding-style setting, no longer used
   const want = decodeURIComponent(location.pathname.replace(/^\/|\/$/g,"")) || (location.hash||"").replace("#","") || store.get("sc10spot"), k = SPOTS.findIndex(s=>slug(s.name)===want); if (k>=0) spotIdx = k;
   drawVerse(); drawPartners(); drawList(); load(); countHit("v"); drawAskSugs();
   if (store.get("sc_nocount") === "1") $("statsLink").hidden = false;   // owner-only Stats link (devices marked "don't count me" on stats.html)
